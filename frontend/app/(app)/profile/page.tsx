@@ -8,10 +8,10 @@ export default function ProfilePage() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-12">
-      <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
+      <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
         Profile
       </h1>
-      <p className="mt-2 text-neutral-600">
+      <p className="mt-2 text-white/70">
         Your account and preferences.
       </p>
 
@@ -22,7 +22,7 @@ export default function ProfilePage() {
             Signed in with your email. Password change coming later.
           </CardDescription>
         </CardHeader>
-        <div className="rounded-xl bg-neutral-50 px-4 py-3 text-sm text-neutral-700">
+        <div className="rounded-xl bg-white/5 px-4 py-3 text-sm text-white/80">
           {user?.email ?? "—"}
         </div>
       </Card>

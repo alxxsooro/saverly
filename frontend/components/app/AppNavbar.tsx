@@ -43,7 +43,7 @@ export function AppNavbar() {
                 href={href}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-colors sm:text-base ${
                   isActive
-                    ? "bg-neutral-800 text-white"
+                    ? "bg-[#96bf48]/15 text-[#b5d77a] ring-1 ring-[#96bf48]/40"
                     : "text-white/80 hover:bg-neutral-800 hover:text-white"
                 }`}
               >

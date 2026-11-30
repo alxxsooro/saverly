@@ -22,7 +22,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-neutral-500">Loading…</p>
+        <p className="text-white/60">Loading…</p>
       </div>
     );
   }

@@ -25,7 +25,7 @@ function StoreLogo({ domain }: { domain: string }) {
   const favicon = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
   const [imgFailed, setImgFailed] = useState(false);
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-[#96bf48]/30">
       {!imgFailed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -35,7 +35,7 @@ function StoreLogo({ domain }: { domain: string }) {
           onError={() => setImgFailed(true)}
         />
       ) : (
-        <span className="text-lg font-semibold text-neutral-400">
+        <span className="text-lg font-semibold text-white/40">
           {domain.charAt(0).toUpperCase()}
         </span>
       )}
@@ -177,10 +177,10 @@ export default function StorePage({
         <div className="flex min-w-0 items-start gap-4">
           <StoreLogo domain={domain} />
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl truncate">
+            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl truncate">
               {domain}
             </h1>
-            <p className="mt-2 text-neutral-600">
+            <p className="mt-2 text-white/70">
               {loading
                 ? "Checking available coupons..."
                 : data
@@ -200,26 +200,26 @@ export default function StorePage({
       <section className="mt-10">
         {loading && (
           <Card variant="bordered" padding="lg">
-            <div className="text-neutral-700">Loading…</div>
+            <div className="text-white/80">Loading…</div>
           </Card>
         )}
 
         {!loading && error && (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
+          <div className="rounded-2xl border border-red-900/60 bg-red-950/40 p-6 text-red-300">
             {error}
           </div>
         )}
 
         {!loading && !error && data && data.coupons.length > 0 && (
           <Card variant="bordered" padding="lg">
-            <h2 className="text-lg font-medium">Active coupon codes</h2>
+            <h2 className="flex items-center gap-2 text-lg font-medium text-white"><span className="eyebrow-dot" />Active coupon codes</h2>
             <ul className="mt-4 space-y-3">
               {data.coupons.map((code) => (
                 <li
                   key={code}
-                  className="flex items-center justify-between rounded-xl bg-neutral-50 px-4 py-3"
+                  className="group flex items-center justify-between rounded-xl border border-dashed border-[#96bf48]/40 bg-[#96bf48]/5 px-4 py-3 transition-colors hover:border-[#96bf48] hover:bg-[#96bf48]/10"
                 >
-                  <span className="font-mono text-sm">{code}</span>
+                  <span className="font-mono text-base font-semibold tracking-wider text-[#b5d77a]">{code}</span>
                   <div className="flex gap-2">
                     <Button
                       size="sm"
@@ -255,7 +255,7 @@ export default function StorePage({
               ))}
             </ul>
             {saveError && (
-              <p className="mt-3 text-sm text-red-600" role="alert">
+              <p className="mt-3 text-sm text-red-400" role="alert">
                 {saveError}
               </p>
             )}
@@ -266,18 +266,18 @@ export default function StorePage({
           <Card variant="bordered" padding="lg">
             {data.is_shopify ? (
               <>
-                <div className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/80">
                   No codes yet
                 </div>
-                <h2 className="mt-4 text-lg font-medium text-neutral-900">
+                <h2 className="mt-4 text-lg font-medium text-white">
                   We don’t have active coupons for this store.
                 </h2>
-                <p className="mt-2 text-neutral-600">
+                <p className="mt-2 text-white/70">
                   You can request codes and we’ll add them to your dashboard when they’re ready.
                 </p>
 
                 {requestSent ? (
-                  <p className="mt-4 text-sm text-emerald-600">
+                  <p className="mt-4 text-sm text-[#b5d77a]">
                     Request saved. We&apos;ll notify you when we have codes for this store.
                   </p>
                 ) : (
@@ -308,14 +308,14 @@ export default function StorePage({
             ) : (
               <>
                 <div className="flex flex-col items-start">
-                  <span className="inline-flex items-center rounded-full bg-amber-50 py-1.5 pl-0 pr-3 text-sm font-semibold text-amber-800">
+                  <span className="inline-flex items-center rounded-full bg-amber-500/10 pl-3 py-1.5 pr-3 text-sm font-semibold text-amber-300">
                     Not Shopify
                   </span>
-                  <h2 className="mt-2 text-lg font-medium text-neutral-900">
+                  <h2 className="mt-2 text-lg font-medium text-white">
                     Requests aren’t available for this store yet.
                   </h2>
                 </div>
-                <p className="mt-2 text-neutral-600">
+                <p className="mt-2 text-white/70">
                   For now we only support requests for Shopify stores. You can still explore stores where we already have active codes.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

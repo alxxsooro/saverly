@@ -17,13 +17,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-neutral-950 text-white hover:bg-neutral-800 focus-visible:ring-neutral-950",
+    "btn-shopify focus-visible:ring-[#96bf48] focus-visible:ring-offset-black",
   secondary:
-    "bg-neutral-100 text-neutral-900 hover:bg-neutral-200 focus-visible:ring-neutral-400",
+    "bg-white text-black hover:bg-white/90 focus-visible:ring-white/60 focus-visible:ring-offset-black",
   ghost:
-    "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:ring-neutral-400",
+    "text-white/80 hover:bg-white/10 hover:text-white focus-visible:ring-white/40 focus-visible:ring-offset-black",
   outline:
-    "border border-neutral-300 bg-transparent text-neutral-700 hover:bg-neutral-50 focus-visible:ring-neutral-400",
+    "border border-neutral-700 bg-transparent text-white hover:border-[#96bf48]/60 hover:bg-[#96bf48]/10 focus-visible:ring-[#96bf48] focus-visible:ring-offset-black",
 };
 
 const sizeStyles = {

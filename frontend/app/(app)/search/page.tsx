@@ -58,10 +58,10 @@ export default function SearchPage() {
 
   return (
     <main className="mx-auto max-w-xl px-4 py-10 sm:px-6 sm:py-12">
-      <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
+      <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
         Search store
       </h1>
-      <p className="mt-2 text-neutral-600">
+      <p className="mt-2 text-white/70">
         Paste any Shopify store URL. If we have active coupons, you’ll see them
         on the store page.
       </p>
@@ -89,13 +89,13 @@ export default function SearchPage() {
           </Button>
         </form>
         {error && (
-          <p className="mt-4 text-sm text-red-600" role="alert">
+          <p className="mt-4 text-sm text-red-400" role="alert">
             {error}
           </p>
         )}
-        <p className="mt-4 text-sm text-neutral-500">
+        <p className="mt-4 text-sm text-white/60">
           Tip: try{" "}
-          <span className="font-medium text-neutral-700">scuffers.com</span>
+          <span className="font-medium text-white/80">scuffers.com</span>
         </p>
       </Card>
     </main>

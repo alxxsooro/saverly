@@ -27,7 +27,7 @@ function StoreLogo({ domain }: { domain: string }) {
   const favicon = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
   const [imgFailed, setImgFailed] = useState(false);
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-[#96bf48]/30">
       {!imgFailed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -37,7 +37,7 @@ function StoreLogo({ domain }: { domain: string }) {
           onError={() => setImgFailed(true)}
         />
       ) : (
-        <span className="text-lg font-semibold text-neutral-400">
+        <span className="text-lg font-semibold text-white/40">
           {domain.charAt(0).toUpperCase()}
         </span>
       )}
@@ -108,18 +108,18 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-12">
-      <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
+      <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
         My codes
       </h1>
-      <p className="mt-2 text-neutral-600">
+      <p className="mt-2 text-white/70">
         Codes from stores you requested or that we already have. Request more from any store page when we don’t have codes yet.
       </p>
 
       {loading && (
-        <div className="mt-8 text-neutral-500">Loading your requests…</div>
+        <div className="mt-8 text-white/60">Loading your requests…</div>
       )}
       {error && (
-        <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
+        <div className="mt-8 rounded-2xl border border-red-900/60 bg-red-950/40 p-6 text-red-300">
           {error}
         </div>
       )}
@@ -135,10 +135,10 @@ export default function HomePage() {
                       <div className="flex min-w-0 items-start gap-3">
                         <StoreLogo domain={item.domain} />
                         <div className="min-w-0">
-                          <p className="font-medium text-neutral-900 truncate">
+                          <p className="font-medium text-white truncate">
                             {item.domain}
                           </p>
-                          <p className="mt-1 font-mono text-sm text-neutral-600 truncate">
+                          <p className="mt-1 font-mono text-sm text-white/70 truncate">
                             {item.code}
                           </p>
                         </div>
@@ -166,10 +166,10 @@ export default function HomePage() {
             </ul>
           ) : (
             <Card variant="bordered" padding="lg" className="mt-8 text-center">
-              <p className="text-neutral-600">
+              <p className="text-white/70">
                 You don’t have any codes from your requests yet.
               </p>
-              <p className="mt-2 text-sm text-neutral-500">
+              <p className="mt-2 text-sm text-white/60">
                 Search for a store and use &quot;Request codes&quot; when we don’t have codes, or explore stores that already have codes.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -185,8 +185,8 @@ export default function HomePage() {
 
           {pendingOrOther.length > 0 && (
             <section className="mt-12">
-              <h2 className="text-lg font-medium text-neutral-900">Your requests</h2>
-              <p className="mt-1 text-sm text-neutral-600">
+              <h2 className="text-lg font-medium text-white">Your requests</h2>
+              <p className="mt-1 text-sm text-white/70">
                 Stores you asked us to find codes for. We’ll add codes here when they’re ready.
               </p>
               <ul className="mt-4 space-y-3">
@@ -196,15 +196,15 @@ export default function HomePage() {
                       <div className="flex min-w-0 items-center gap-3">
                         <StoreLogo domain={r.domain} />
                         <div className="min-w-0">
-                          <p className="font-medium text-neutral-900 truncate">
+                          <p className="font-medium text-white truncate">
                             {r.domain}
                           </p>
-                          <p className="text-sm text-neutral-500">
+                          <p className="text-sm text-white/60">
                             {new Date(r.created_at).toLocaleDateString()} · {r.status}
                           </p>
                         </div>
                       </div>
-                      <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600 capitalize">
+                      <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-white/70 capitalize">
                         {r.status}
                       </span>
                     </Card>
