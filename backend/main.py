@@ -12,13 +12,25 @@ import os
 
 from utils import normalize_domain, is_shopify_html, is_shopify_by_cart_js
 from auth import get_user_id_from_token, require_user_id
-from worker import run_once, WorkerConfig
+# The discount-discovery worker lives in a private module (not in this public repo).
+# Without it the API still runs; only /api/worker/kick is disabled.
+try:
+    from worker import run_once, WorkerConfig
+    WORKER_AVAILABLE = True
+except ImportError:
+    WORKER_AVAILABLE = False
 
-app = FastAPI(title="Discountly API")
+app = FastAPI(title="Saverly API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=[
+        o.strip()
+        for o in os.getenv(
+            "ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+        ).split(",")
+        if o.strip()
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -486,6 +498,8 @@ def kick_worker(request: Request):
         got = request.headers.get("x-worker-secret")
         if got != secret:
             raise HTTPException(status_code=401, detail="Unauthorized")
+    if not WORKER_AVAILABLE:
+        raise HTTPException(status_code=503, detail="Worker not available in this deployment")
     cfg = WorkerConfig()
     return run_once(cfg)
 

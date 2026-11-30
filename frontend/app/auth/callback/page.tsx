@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-export default function AuthCallbackPage() {
+function AuthCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
@@ -78,5 +78,22 @@ export default function AuthCallbackPage() {
     <div className="flex min-h-screen items-center justify-center bg-black">
       <p className="text-white/70">Signing you in…</p>
     </div>
+  );
+}
+
+function SigningIn() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-black">
+      <p className="text-white/70">Signing you in…</p>
+    </div>
+  );
+}
+
+// useSearchParams needs a Suspense boundary so the page can be prerendered at build time.
+export default function AuthCallbackPage() {
+  return (
+    <Suspense fallback={<SigningIn />}>
+      <AuthCallbackContent />
+    </Suspense>
   );
 }

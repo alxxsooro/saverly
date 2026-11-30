@@ -66,8 +66,14 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Deploy
+
+- **API on Render:** New > Blueprint > this repository (`render.yaml`). Fill in `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET` and `ALLOWED_ORIGINS` (your Vercel URL).
+- **Web on Vercel:** import the repository with **Root Directory** `frontend` and set `NEXT_PUBLIC_API_BASE_URL` (the Render URL), `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- **Supabase:** add the Vercel URL under Authentication > URL Configuration (Site URL and redirect URLs, including `/auth/callback`).
+
 ## Status and next steps
 
 Working today: store search, Shopify detection, active codes per store, saved codes, store requests and authentication.
 
-Next: the background worker that processes queued store requests and finds and validates new codes automatically, with retries and visibility into each request's status.
+Next: the background worker that processes queued store requests and finds and validates new codes automatically, with retries and visibility into each request's status. The worker is kept in a private module, so this public version runs without it and `/api/worker/kick` returns 503.

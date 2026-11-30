@@ -175,7 +175,7 @@ export function RequestCodesModal({
             <div className="flex flex-wrap gap-3 pt-2">
               <Button
                 type="submit"
-                disabled={!canSubmit || state === "submitting"}
+                disabled={!canSubmit}
                 className="bg-white text-black hover:bg-neutral-200"
               >
                 {state === "submitting" ? "Submitting…" : "Submit request"}
