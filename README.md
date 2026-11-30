@@ -1,137 +1,73 @@
 # Saverly
 
-Saverly is a web platform that helps users discover discount codes across Shopify-based e-commerce stores.
+Find working discount codes for any Shopify store. Paste a store URL and Saverly checks whether it runs on Shopify, shows the active codes it has for it and, if it has none yet, lets you request that store so it gets analyzed.
 
-In addition to browsing available discount opportunities, users can submit requests for new Shopify stores they want analyzed. Those requests feed into an internal processing workflow, where store-specific discount discovery can be handled programmatically through backend workers.
+![Saverly landing page](images/landing_page.png)
 
----
+## How it works
 
-## Overview
+1. **Search a store.** Users paste any URL (`scuffers.com`, `https://www.scuffers.com/shop`...). The backend normalizes it to a clean domain.
+2. **Detect Shopify.** Saverly first calls the store's `/cart.js` endpoint, which only Shopify stores expose. If that fails, it falls back to pattern detection on the homepage HTML. The result is cached per domain in Supabase.
+3. **Show active codes.** Users see the active codes for that store and can save the ones they want to their profile.
+4. **Request new stores.** If a store has no codes yet, users can request it. Requests are stored and queued for a backend worker, so coverage grows with real demand instead of a fixed list.
 
-Saverly combines a user-facing web product with backend systems for discount discovery across Shopify stores.
+![Saverly home page](images/home_page.png)
 
-The platform is designed around two main flows:
+## Tech stack
 
-- **Discovery flow:** users browse and search for discount codes from supported Shopify stores
-- **Request flow:** users submit a Shopify store they want analyzed, and the system processes that request through an internal worker pipeline
+| Layer | Stack |
+|---|---|
+| Frontend | Next.js (App Router), TypeScript, Tailwind CSS |
+| Backend | FastAPI (Python 3.11) |
+| Auth and data | Supabase (Auth + Postgres) |
 
-This makes Saverly more than a static coupon site: it is a system for collecting demand, analyzing store targets, and scaling discount discovery across multiple Shopify-based e-commerce sources.
+Engineering details worth a look:
 
-![Quiz Feature](images/landing_page.png)
----
-## Problem
+- **Shopify detection** in two steps, `/cart.js` first and HTML patterns as a fallback (`backend/utils.py`).
+- **Per-IP rate limiting** on store requests to prevent spam (8 requests per minute).
+- **Supabase JWT authentication** on the backend for user-specific endpoints (saved codes, requests).
 
-Discount discovery in e-commerce is fragmented and unreliable.
+## API
 
-Users often have no easy way to know whether valid codes exist for a specific Shopify store, and most coupon platforms are either outdated, incomplete, or not designed around store-specific analysis.
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | Health check |
+| `POST /api/store/inspect` | Normalizes a URL, detects whether the store runs on Shopify and saves it |
+| `GET /api/coupons?url=...` | Active codes for a store |
+| `GET /api/stores` | Stores with codes |
+| `POST /api/requests` / `GET /api/requests` | Request a new store / list your requests |
+| `POST /api/saved-codes` / `GET /api/saved-codes` | Save a code / list your saved codes |
 
-At the same time, discovering and validating discount opportunities across Shopify stores requires structured workflows, request handling, and scalable processing beyond a simple frontend list of codes.
+Interactive docs at `/docs` when the backend is running.
 
----
+## Quick start
 
-## Solution
+Requirements: Python 3.11+, Node.js 20+ and a [Supabase](https://supabase.com) project.
 
-Saverly provides:
+**Backend**
 
-- A frontend web experience where users can explore discount codes from different Shopify stores
-- A request mechanism that allows users to submit new Shopify stores they want analyzed
-- A backend-oriented workflow for processing store requests and supporting discount discovery logic
-- A foundation for worker-based automation to scale analysis across multiple stores
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env             # add your Supabase URL, service role key and JWT secret
+uvicorn main:app --reload --port 8000
+```
 
-![Quiz Feature](images/home_page.png)
----
+**Frontend**
 
-## Core Product Flows
+```bash
+cd frontend
+npm install
+cp .env.example .env.local       # add the API URL and your Supabase URL and anon key
+npm run dev
+```
 
-### 1. User discovery flow
-Users can:
-- browse discount codes across supported Shopify stores
-- search for stores and available discounts
-- use the platform as a centralized interface for Shopify discount discovery
+Open http://localhost:3000.
 
-### 2. Store request flow
-Users can:
-- submit a Shopify store they want Saverly to analyze
-- trigger a request that enters the system for future processing
-- expand platform coverage based on real user demand rather than only preloaded stores
+## Status and next steps
 
-### 3. Worker-based processing flow *(in progress)*
-The system is being extended to support backend workers that:
-- receive submitted store requests
-- process analysis jobs asynchronously
-- enable scalable handling of multiple store requests over time
+Working today: store search, Shopify detection, active codes per store, saved codes, store requests and authentication.
 
----
-
-## Architecture
-
-Saverly is being designed as a product with both frontend and backend responsibilities.
-
-Main components include:
-
-- **Frontend application**  
-  User-facing web interface for discovering discounts and submitting new store requests
-
-- **Request intake layer**  
-  Captures new Shopify store requests from users and records them for processing
-
-- **Backend processing workflow**  
-  Coordinates how submitted requests are handled internally
-
-- **Worker system (in progress)**  
-  Planned asynchronous job-processing layer for scaling request-based store analysis
-
----
-
-## Why Shopify
-
-Saverly focuses on Shopify stores because they provide a consistent e-commerce environment and a clear product surface for structured discount discovery workflows.
-
-This gives the platform a narrower but more operationally coherent scope than trying to support every type of online store at once.
-
----
-
-## Technical Focus
-
-From an engineering perspective, Saverly involves:
-
-- building a real user-facing product, not just an internal script
-- designing request-driven workflows
-- structuring systems that can evolve from synchronous interactions to asynchronous worker-based processing
-- thinking about scale through queued job execution and store-level analysis pipelines
-
----
-
-## Current Status
-
-Implemented:
-- frontend web product for discount discovery
-- store request submission flow
-- core product architecture and user flow design
-
-In progress:
-- backend worker system to process submitted Shopify store requests asynchronously
-
----
-
-## Future Work
-
-- implement the worker pipeline for submitted store requests
-- improve store analysis coverage and reliability
-- add request tracking and processing visibility
-- build stronger backend infrastructure around queueing, retries, and monitoring
-
----
-
-## Tech Stack
-
-- **Frontend:** React
-- **Backend:** Python
-- **APIs / Integrations:** Shopify-related workflows, OpenAI API
-- **System Design:** request-driven architecture, worker-based processing (in progress)
-
----
-
-## Notes
-
-Saverly is not just a coupon listing page. It is being built as a request-driven system for expanding discount discovery across Shopify stores based on real user demand.
+Next: the background worker that processes queued store requests and finds and validates new codes automatically, with retries and visibility into each request's status.
