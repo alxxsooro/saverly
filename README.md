@@ -1,5 +1,7 @@
 # Saverly
 
+**[▶ Live demo](https://saverly-dusky.vercel.app)** · The API runs on Render's free tier, so the first search after a while can take up to a minute.
+
 Find working discount codes for any Shopify store. Paste a store URL and Saverly checks whether it runs on Shopify, shows the active codes it has for it and, if it has none yet, lets you request that store so it gets analyzed.
 
 ![Saverly landing page](images/landing_page.png)
