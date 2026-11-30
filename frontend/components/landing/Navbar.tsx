@@ -21,6 +21,12 @@ export function Navbar() {
             How it works
           </a>
           <a
+            href="#features"
+            className="hidden text-sm text-white/80 hover:text-white sm:inline-block"
+          >
+            Features
+          </a>
+          <a
             href="#faq"
             className="hidden text-sm text-white/80 hover:text-white sm:inline-block"
           >
