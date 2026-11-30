@@ -46,8 +46,20 @@ export function StoresStrip() {
           {loop.map((s, i) => (
             <span
               key={`${s.id}-${i}`}
-              className="whitespace-nowrap rounded-full border border-neutral-800 bg-neutral-900/80 px-4 py-2 text-sm text-white/80"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-neutral-800 bg-neutral-900/80 py-2 pl-2 pr-4 text-sm text-white/80"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(s.domain)}&sz=64`}
+                alt=""
+                width={20}
+                height={20}
+                loading="lazy"
+                className="h-5 w-5 rounded-full bg-white object-contain"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
               {s.domain}
             </span>
           ))}
