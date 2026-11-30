@@ -39,7 +39,7 @@ export function Navbar() {
             asChild
             size="sm"
             variant="secondary"
-            className="bg-white hover:bg-white/90 border border-neutral-300"
+            className="btn-shopify rounded-full"
           >
             <Link href="/signup">Get Started</Link>
           </Button>

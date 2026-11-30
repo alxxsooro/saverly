@@ -42,14 +42,14 @@ export function HowItWorks() {
               key={item.step}
               variant="default"
               padding="md"
-              className="animate-fade-in-up border-neutral-800 bg-neutral-900/80"
+              className="card-glow animate-fade-in-up border-neutral-800 bg-neutral-900/80"
               style={{
                 animationDelay: `${0.2 + i * 0.12}s`,
                 animationFillMode: "both",
                 animationDuration: "0.6s",
               }}
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white text-xs font-medium text-black">
+              <span className="badge-green inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-semibold">
                 {item.step}
               </span>
               <CardHeader className="mt-4 mb-0">

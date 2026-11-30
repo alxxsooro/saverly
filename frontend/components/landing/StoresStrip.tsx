@@ -38,7 +38,7 @@ export function StoresStrip() {
           Stores already on Saverly
         </h2>
         <p className="mt-3 text-sm text-white/70">
-          {stores.length} Shopify {stores.length === 1 ? "store" : "stores"} and growing with every request.
+          <span className="font-semibold text-[#b5d77a]">{stores.length} Shopify {stores.length === 1 ? "store" : "stores"}</span> and growing with every request.
         </p>
       </div>
       <div className="relative mx-auto mt-8 max-w-5xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
@@ -46,7 +46,7 @@ export function StoresStrip() {
           {loop.map((s, i) => (
             <span
               key={`${s.id}-${i}`}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-neutral-800 bg-neutral-900/80 py-2 pl-2 pr-4 text-sm text-white/80"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-neutral-800 bg-neutral-900/80 py-2 pl-2 pr-4 text-sm text-white/80 transition-colors hover:border-[#96bf48]/60 hover:text-white"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
